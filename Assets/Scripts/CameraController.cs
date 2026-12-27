@@ -19,7 +19,7 @@ public class CameraController : MonoBehaviour
         canvas.worldCamera = gameObject.GetComponent<Camera>();
     }
 
-    void FixedUpdate()
+    void Update()
     {
         if (Input.GetMouseButtonDown(1))
         {
