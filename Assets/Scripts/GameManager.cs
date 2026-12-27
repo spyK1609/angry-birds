@@ -19,11 +19,18 @@ public class GameManager : MonoBehaviour
     public GameObject settingsMenu;
     public AudioSource audioSource;
     public Slider volumeSlider;
-    private GameObject[] pigs;
+    public GameObject[] pigs;
     public int pigsCount;
     public GameObject winPanel;
     public GameObject failPanel;
     public CleanSpace cleanSpace;
+    public int score;
+    public GameObject firstStar;
+    public GameObject secondStar;
+    public GameObject thirdStar;
+    public GameObject[] woods;
+    public GameObject[] TNTs;
+    public int threeStarScore;
 
     void Awake()
     {
@@ -37,9 +44,14 @@ public class GameManager : MonoBehaviour
         volumeSlider = canvas.GetComponentInChildren<Slider>(true);
         winPanel = trCanvas.Find("Win Panel").gameObject;
         failPanel = trCanvas.Find("Fail Panel").gameObject;
+        score = 0;
     }
     void Start()
     {
+        woods = GameObject.FindGameObjectsWithTag("Wood");
+        TNTs = GameObject.FindGameObjectsWithTag("TNT");
+        pigs = GameObject.FindGameObjectsWithTag("Pig");
+        threeStarScore = (woods.Length * 20) + (TNTs.Length * 20) + (pigs.Length * 30);
         cleanSpace = GameObject.Find("cleaner").GetComponent<CleanSpace>();
         birdIndex = 0;
         numText.text = SceneManager.sceneCount.ToString();
@@ -47,6 +59,7 @@ public class GameManager : MonoBehaviour
         pigsCount = pigs.Length;
         audioSource = cam.audioSource;
         LoadBird();
+        
     }
 
     void Update()
@@ -177,6 +190,22 @@ public class GameManager : MonoBehaviour
             Destroy(collider.gameObject);
         if (otherCollider != null)
             otherCollider.enabled = true;
+    }
+    public void IncreaseScore(int num)
+    {
+        score += num;
+        if (score > (threeStarScore / 3))
+        {
+            firstStar.SetActive(true);
+        }
+        else if (score > ((threeStarScore / 3) * 2))
+        {
+            secondStar.SetActive(true);
+        }
+        else if (score > (threeStarScore - 100))
+        {
+            thirdStar.SetActive(true);
+        }
     }
 
 }

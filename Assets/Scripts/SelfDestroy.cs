@@ -9,6 +9,7 @@ public class SelfDestroy : MonoBehaviour
     private GameManager gameManager;
     private bool isDynamite;
     private bool isExploded = false;
+    public int myScore;
 
     void Start()
     {
@@ -27,6 +28,7 @@ public class SelfDestroy : MonoBehaviour
             isExploded = true;
             return;
         }
+        gameManager.IncreaseScore(myScore);
         Destroy(obj);
     }
 

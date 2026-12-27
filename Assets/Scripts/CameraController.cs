@@ -10,6 +10,7 @@ public class CameraController : MonoBehaviour
     public Canvas canvas;
     public bool isStopped = false;
     public GameObject obj;
+    public float movingSensitivity = 1f;
 
     void Start()
     {
@@ -18,7 +19,7 @@ public class CameraController : MonoBehaviour
         canvas.worldCamera = gameObject.GetComponent<Camera>();
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (Input.GetMouseButtonDown(1))
         {
@@ -50,7 +51,7 @@ public class CameraController : MonoBehaviour
     public void MoveCamera(GameObject obj)
     {
         Vector3 target = new Vector3(obj.transform.position.x, transform.position.y, -10f);
-        transform.position = Vector3.Lerp(transform.position, target, 5f * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, target, movingSensitivity * Time.deltaTime);
     }
 
 }
